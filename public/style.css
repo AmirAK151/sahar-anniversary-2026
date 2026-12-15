@@ -496,3 +496,51 @@ footer {
     transition-duration: .01ms !important;
   }
 }
+
+/* اصلاح چیدمان پاپ‌آپ خوش‌آمدگویی */
+#intro-modal .modal-card {
+  width: min(92%, 430px);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 22px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+#intro-modal .modal-card > img {
+  width: 100%;
+  height: 190px;
+  max-height: 190px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  margin: 0 auto 16px;
+  border-radius: 14px;
+}
+
+#intro-modal .section-kicker {
+  display: none;
+}
+
+#intro-modal .modal-card h2 {
+  margin: 12px 0;
+  line-height: 1.8;
+}
+
+#intro-modal .modal-card p {
+  line-height: 2;
+  margin: 10px 0 18px;
+}
+
+#intro-modal .modal-card .button {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  white-space: normal;
+  margin: 12px auto 0;
+  position: relative;
+}
+
+#intro-modal .modal-heart {
+  margin: 8px auto;
+}
