@@ -90,13 +90,9 @@ button {
   text-align: center;
 }
 
-.hero-photo,
-.hero-shade {
+.hero-photo {
   position: absolute;
   inset: 0;
-}
-
-.hero-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -104,6 +100,8 @@ button {
 }
 
 .hero-shade {
+  position: absolute;
+  inset: 0;
   background: linear-gradient(
     0deg,
     #210916 0%,
@@ -214,12 +212,13 @@ h1 em, h2 em {
   overflow: hidden;
 }
 
-.progress-track i {
+.progress-track .progress {
   display: block;
   height: 100%;
   width: 0;
   background: linear-gradient(90deg,var(--rose),var(--gold));
   border-radius: inherit;
+  transition: width .4s ease;
 }
 
 .wallet-progress span {
@@ -429,7 +428,7 @@ footer {
   z-index: 20;
   display: grid;
   place-items: center;
-  padding: 20px;
+  padding: 16px;
   background: #17050edb;
   backdrop-filter: blur(12px);
 }
@@ -450,7 +449,7 @@ footer {
   color: var(--pink);
 }
 
-.modal-card h3 {
+.modal-card h2 {
   color: #ffe3ed;
 }
 
@@ -480,13 +479,27 @@ footer {
   .hero { min-height: 620px; height: 85vh; }
   .hero-copy { padding: 20px; }
   .hero-copy p { font-size: 14px; }
-  .wallet { padding: 20px; gap: 15px; }
+  .wallet { padding: 20px; gap: 15px; flex-wrap: wrap; }
   .wallet strong { font-size: 28px; }
   .section { padding: 75px 20px; }
   .story-card { padding: 28px 20px; }
   .gallery { grid-template-columns: 1fr; }
   .gallery img { height: 290px; }
   .wheel-card { padding: 30px 12px; }
+}
+
+@media(max-width:380px) {
+  .intro-card {
+    padding: 16px;
+  }
+
+  #intro-modal .intro-photo {
+    height: 170px;
+  }
+
+  #intro-modal .intro-card h2 {
+    font-size: 18px;
+  }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -497,50 +510,44 @@ footer {
   }
 }
 
-/* اصلاح چیدمان پاپ‌آپ خوش‌آمدگویی */
-#intro-modal .modal-card {
-  width: min(92%, 430px);
+/* پاپ‌آپ خوش‌آمدگویی */
+#intro-modal .intro-card {
+  width: min(430px, 100%);
   max-height: 90vh;
   overflow-y: auto;
   padding: 22px;
-  box-sizing: border-box;
   text-align: center;
 }
 
-#intro-modal .modal-card > img {
+#intro-modal .intro-photo {
+  display: block;
   width: 100%;
-  height: 190px;
-  max-height: 190px;
+  height: 210px;
   object-fit: cover;
   object-position: center;
-  display: block;
-  margin: 0 auto 16px;
-  border-radius: 14px;
+  border-radius: 16px;
+  margin: 0 auto 15px;
 }
 
-#intro-modal .section-kicker {
-  display: none;
-}
-
-#intro-modal .modal-card h2 {
-  margin: 12px 0;
+#intro-modal .intro-card h2 {
+  font-size: 21px;
   line-height: 1.8;
+  margin: 10px 0;
 }
 
-#intro-modal .modal-card p {
+#intro-modal .intro-card p {
   line-height: 2;
   margin: 10px 0 18px;
 }
 
-#intro-modal .modal-card .button {
-  display: block;
+#intro-modal .intro-card .button {
+  display: flex;
   width: 100%;
-  box-sizing: border-box;
   white-space: normal;
-  margin: 12px auto 0;
-  position: relative;
+  margin: 8px auto 0;
+  position: static;
 }
 
 #intro-modal .modal-heart {
-  margin: 8px auto;
+  margin: 5px auto;
 }
