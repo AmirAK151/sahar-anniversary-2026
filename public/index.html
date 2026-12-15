@@ -7,10 +7,101 @@
   <meta name="theme-color" content="#3b1025">
   <meta name="description" content="یه سورپرایز کوچیک و عاشقانه برای سحر">
   <title>ماهگردمون مبارک، سحرم ❤️</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="/style.css">
+
+  <style>
+    /* چیدمان مستقل پاپ‌آپ خوش‌آمدگویی */
+    #intro-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    #intro-modal[hidden] {
+      display: none !important;
+    }
+
+    #intro-modal .intro-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: min(430px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 20px;
+      margin: auto;
+      text-align: center;
+      box-sizing: border-box;
+    }
+
+    #intro-modal .intro-photo {
+      display: block !important;
+      flex: 0 0 auto;
+      width: 100% !important;
+      height: 210px !important;
+      min-height: 210px;
+      object-fit: cover !important;
+      object-position: center;
+      border-radius: 16px;
+      margin: 0 0 12px;
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
+
+    #intro-modal .modal-heart {
+      margin: 2px auto;
+      line-height: 1.4;
+    }
+
+    #intro-modal .intro-card h2 {
+      width: 100%;
+      font-size: 21px;
+      line-height: 1.8;
+      margin: 8px 0;
+    }
+
+    #intro-modal .intro-card p {
+      width: 100%;
+      font-size: 14px;
+      line-height: 2;
+      margin: 8px 0 16px;
+    }
+
+    #intro-modal .intro-card .button {
+      display: flex;
+      flex: 0 0 auto;
+      width: 100%;
+      min-height: 48px;
+      white-space: normal;
+      line-height: 1.8;
+      margin: 4px auto 0;
+      position: static;
+    }
+
+    @media(max-width: 380px) {
+      #intro-modal .intro-card {
+        padding: 15px;
+      }
+
+      #intro-modal .intro-photo {
+        height: 175px !important;
+        min-height: 175px;
+      }
+
+      #intro-modal .intro-card h2 {
+        font-size: 18px;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -22,6 +113,7 @@
 
   <main>
 
+    <!-- بخش اصلی -->
     <section class="hero">
       <img class="hero-photo" src="/Assets/photo-1.jpg" alt="عکس دونفره ما">
       <div class="hero-shade"></div>
@@ -34,6 +126,7 @@
       </div>
     </section>
 
+    <!-- کیف پول عشق -->
     <section class="wallet-wrap" id="love-wallet">
       <div class="wallet">
         <div class="wallet-label">
@@ -52,6 +145,7 @@
       </div>
     </section>
 
+    <!-- داستان ما -->
     <section class="section">
       <div class="section-kicker">OUR STORY</div>
       <h2>قصه‌ی قشنگ ما</h2>
@@ -61,6 +155,7 @@
       </div>
     </section>
 
+    <!-- گالری تصاویر -->
     <section class="section">
       <div class="section-kicker">OUR MEMORIES</div>
       <h2>قاب‌هایی از ما</h2>
@@ -79,6 +174,7 @@
       </div>
     </section>
 
+    <!-- گردونه هدیه -->
     <section class="section">
       <div class="section-kicker">A LITTLE GAME</div>
       <h2>گردونه‌ی هدیه‌ی تو</h2>
@@ -101,6 +197,7 @@
       </div>
     </section>
 
+    <!-- نامه عاشقانه -->
     <section class="section">
       <div class="section-kicker">A LETTER FOR YOU</div>
       <h2>چند خط برای تو</h2>
@@ -113,12 +210,19 @@
 
         <article class="letter" id="letter" hidden>
           <p>سحرم،</p>
+
           <p>نمی‌دونم چطور می‌شه تمام حسی رو که بهت دارم توی چند خط جا داد؛ فقط می‌دونم تو قشنگ‌ترین اتفاق زندگی منی، قشنگ‌ترین انتخاب قلبم و یکی از عزیزترین دلیل‌های لبخندم</p>
+
           <p>من از کنار تو بودن فقط لحظه‌های قشنگ امروز رو نمی‌خوام؛ دلم تمام فرداهامون رو می‌خواد. خنده‌هامون، شیطنت‌هامون، سفرهامون، خونه‌ای که یه روز با سلیقه‌ی خودمون می‌سازیم و صبح‌هایی که چشم باز می‌کنیم و اولین چیزی که می‌بینیم، چهره‌ی همدیگه‌ست</p>
+
           <p>دلم می‌خواد یه روز لباس عروس تنت باشه و من با همون ذوقی که امروز دوستت دارم، دستت رو بگیرم و با هم قدم توی زندگی مشترکمون بذاریم؛ بعد از اون روز هم، هر صبح دوباره عاشقت بشم، دوباره انتخابت کنم و دوباره برای خوشحال کردنت تلاش کنم</p>
+
           <p>می‌خوام عشق ما فقط قصه‌ی روزهای اول نباشه؛ می‌خوام وقتی موهامون سفید شد، هنوز هم همون‌قدر با دیدنت دلم بلرزه و از اینکه تمام این سال‌ها کنار هم بودیم، لبخند بزنم</p>
+
           <p>من تو رو برای امروز و فردا نمی‌خوام؛ تمام عمرم رو با تو می‌خوام</p>
+
           <p>تا ابد عاشقتم، سحرم</p>
+
           <div class="signature">امیر ♥</div>
         </article>
       </div>
@@ -130,6 +234,7 @@
     <p>ساخته‌شده با عشق، برای سحرم ♥</p>
   </footer>
 
+  <!-- پنجره درخواست بوسه -->
   <div class="modal" id="kiss-modal" hidden>
     <div class="modal-card">
       <div class="modal-heart">♥</div>
@@ -140,6 +245,7 @@
     </div>
   </div>
 
+  <!-- پاپ‌آپ خوش‌آمدگویی -->
   <div class="modal" id="intro-modal">
     <div class="modal-card intro-card">
 
@@ -158,6 +264,7 @@
       <button class="button" id="intro-start">
         برای دریافت هدیه، بزن بریم ❤️
       </button>
+
     </div>
   </div>
 
