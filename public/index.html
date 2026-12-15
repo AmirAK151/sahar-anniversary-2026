@@ -22,14 +22,10 @@
 
   <main>
 
-    <div class="modal-card">
-  <img
-    src="/Assets/photo-1.jpg"
-    alt="عکس دونفره ما"
-    style="width:100%;max-height:260px;object-fit:cover;border-radius:16px;margin-bottom:18px;"
-  >
-  <div class="modal-heart">♥</div>
-  <div class="section-kicker">JUST FOR YOU</div>
+    <!-- بخش اصلی -->
+    <section class="hero">
+      <img class="hero-photo" src="/Assets/photo-1.jpg" alt="عکس دونفره ما">
+      <div class="hero-shade"></div>
 
       <div class="hero-copy">
         <div class="eyebrow">A LITTLE SURPRISE FOR YOU</div>
@@ -39,6 +35,7 @@
       </div>
     </section>
 
+    <!-- کیف پول عشق -->
     <section class="wallet-wrap" id="love-wallet">
       <div class="wallet">
         <div class="wallet-label">
@@ -57,6 +54,7 @@
       </div>
     </section>
 
+    <!-- داستان ما -->
     <section class="section">
       <div class="section-kicker">OUR STORY</div>
       <h2>قصه‌ی قشنگ ما</h2>
@@ -66,6 +64,7 @@
       </div>
     </section>
 
+    <!-- گالری تصاویر -->
     <section class="section">
       <div class="section-kicker">OUR MEMORIES</div>
       <h2>قاب‌هایی از ما</h2>
@@ -84,6 +83,7 @@
       </div>
     </section>
 
+    <!-- گردونه هدیه -->
     <section class="section">
       <div class="section-kicker">A LITTLE GAME</div>
       <h2>گردونه‌ی هدیه‌ی تو</h2>
@@ -106,6 +106,7 @@
       </div>
     </section>
 
+    <!-- نامه عاشقانه -->
     <section class="section">
       <div class="section-kicker">A LETTER FOR YOU</div>
       <h2>چند خط برای تو</h2>
@@ -113,6 +114,7 @@
 
       <div class="envelope">
         <div class="signature">با تمام عشق، برای سحرم ♥</div>
+
         <button class="button" id="open-letter">باز کردن نامه</button>
 
         <article class="letter" id="letter" hidden>
@@ -152,13 +154,23 @@
     </div>
   </div>
 
-  <!-- خوش‌آمدگویی اولیه -->
+  <!-- پاپ‌آپ خوش‌آمدگویی -->
   <div class="modal" id="intro-modal">
     <div class="modal-card">
+
+      <img
+        src="/Assets/photo-1.jpg"
+        alt="عکس دونفره ما"
+        style="display:block;width:100%;max-height:260px;object-fit:cover;border-radius:16px;margin-bottom:18px;"
+      >
+
       <div class="modal-heart">♥</div>
       <div class="section-kicker">JUST FOR YOU</div>
+
       <h2>یه سورپرایز کوچیک برای قشنگ‌ترینم ❤️</h2>
+
       <p>این چند صفحه رو با عشق برای تو ساختم؛ برای تویی که قشنگ‌ترین اتفاق زندگی منی. امیدوارم لبخند روی لبت بیاره</p>
+
       <button class="button" id="intro-start">برای دریافت هدیه، بزن بریم ❤️</button>
     </div>
   </div>
