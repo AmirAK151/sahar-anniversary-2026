@@ -1,383 +1,178 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#4a1029">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3b1025">
+  <meta name="description" content="یه سورپرایز کوچیک و عاشقانه برای سحر">
   <title>ماهگردمون مبارک، سحرم ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
-
-  <style>
-    .intro-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: rgba(25, 5, 15, .96);
-      transition: opacity .8s ease, visibility .8s ease;
-    }
-
-    .intro-overlay.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .intro-card {
-      width: 100%;
-      max-width: 430px;
-      text-align: center;
-      overflow: hidden;
-      border-radius: 25px;
-      background: #2b1020;
-      border: 1px solid rgba(255,255,255,.13);
-      box-shadow: 0 20px 70px rgba(0,0,0,.4);
-      animation: introAppear 1s ease;
-    }
-
-    .intro-card img {
-      width: 100%;
-      height: 280px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .intro-content {
-      padding: 28px 22px 30px;
-    }
-
-    .intro-content h2 {
-      color: #ffd9e7;
-      margin-bottom: 14px;
-    }
-
-    .intro-content p {
-      color: #e8cbd7;
-      line-height: 2;
-      margin-bottom: 24px;
-    }
-
-    .intro-content button {
-      border: 0;
-      border-radius: 50px;
-      padding: 13px 25px;
-      background: linear-gradient(135deg, #ed8eaf, #b83e70);
-      color: white;
-      font-family: inherit;
-      font-size: 15px;
-      cursor: pointer;
-    }
-
-    .intro-footer {
-      margin-top: 20px;
-      color: #d7a9bc;
-      font-size: 12px;
-    }
-
-    @keyframes introAppear {
-      from {
-        opacity: 0;
-        transform: translateY(20px) scale(.97);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-  </style>
 </head>
 
 <body>
 
-  <!-- صفحه ورود -->
-  <div class="intro-overlay" id="intro">
-    <div class="intro-card">
-      <img src="/Assets/photo-1.jpg" alt="ما دوتا">
-
-      <div class="intro-content">
-        <h2>یه سورپرایز کوچیک برای قشنگ‌ترینم ❤️</h2>
-
-        <p>
-          این چند صفحه رو با عشق برای تو ساختم؛
-          برای تویی که قشنگ‌ترین اتفاق زندگی منی.
-          امیدوارم لبخند روی لبت بیاره
-        </p>
-
-        <button id="intro-btn">
-          برای دریافت هدیه، بزن بریم ❤️
-        </button>
-
-        <div class="intro-footer">
-          با عشق، برای سحر
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- هدر -->
-  <header class="site-header">
-    <div class="brand">برای سحر</div>
-    <a href="#surprise">سورپرایز ماهگرد</a>
+  <header class="topbar">
+    <a class="brand" href="#">Sahar <span>♥</span></a>
+    <a class="top-link" href="#love-wallet">کیف پول عشق</a>
   </header>
 
   <main>
 
-    <!-- بخش اصلی -->
-    <section class="hero" id="surprise">
+    <section class="hero">
+      <img class="hero-photo" src="/Assets/photo-1.jpg" alt="عکس دونفره ما">
+      <div class="hero-shade"></div>
 
-      <div class="hero-image">
-        <img src="/Assets/photo-1.jpg" alt="لحظه‌ای از ما">
-      </div>
-
-      <div class="hero-content">
-        <span class="eyebrow">
-          یک بهانه‌ی قشنگ برای با هم بودن
-        </span>
-
-        <h1>
-          ماهگردمون مبارک،
-          <em>سحرم</em>
-        </h1>
-
-        <p>
-          عکس‌ها لحظه‌ها رو نگه می‌دارن، اما تو تمام قشنگی اون لحظه‌هایی
-        </p>
-
-        <a href="#story" class="btn">
-          ورود به قصه‌ی ما
-        </a>
-      </div>
-
-    </section>
-
-    <!-- کیف پول عشق -->
-    <section class="wallet-section">
-      <div class="wallet-card">
-
-        <span class="wallet-title">کیف پول عشق ما</span>
-
-        <div class="wallet-balance">
-          <span id="points">۰</span>
-          <small>امتیاز عشق</small>
-        </div>
-
-        <div class="progress-container">
-          <div class="progress-bar">
-            <div class="progress-fill" id="progress"></div>
-          </div>
-
-          <span id="progress-label">
-            مسیر دریافت هدیه
-          </span>
-        </div>
-
+      <div class="hero-copy">
+        <div class="eyebrow">A LITTLE SURPRISE FOR YOU</div>
+        <h1>ماهگردمون مبارک، سحرم</h1>
+        <p>عکس‌ها لحظه‌ها رو نگه می‌دارن، اما تو تمام قشنگی اون لحظه‌هایی</p>
+        <a class="button button-light" href="#love-wallet">دیدن سورپرایز من ♥</a>
       </div>
     </section>
 
-    <!-- داستان ما -->
-    <section class="story-section" id="story">
+    <section class="wallet-wrap" id="love-wallet">
+      <div class="wallet">
+        <div class="wallet-label">
+          <span>موجودی کیف پول عشق</span>
+          <span class="wallet-heart">♥</span>
+        </div>
 
-      <div class="section-heading">
-        <span>قصه‌ی ما</span>
-        <h2>قصه‌ی ما، قدم‌به‌قدم</h2>
+        <div class="wallet-progress">
+          <strong><span id="points">۰</span> امتیاز</strong>
+          <span id="progress-label">از ۱۰۰ امتیاز تا باز شدن گردونه</span>
+        </div>
 
-        <p>
-          قرار نیست برای هر لحظه‌ای عکس داشته باشیم؛
-          بعضی خاطره‌ها جایی امن‌تر از قاب عکس دارن.
-        </p>
+        <div class="progress-track">
+          <div class="progress" id="progress"></div>
+        </div>
       </div>
+    </section>
+
+    <section class="section">
+      <div class="section-kicker">OUR STORY</div>
+      <h2>قصه‌ی قشنگ ما</h2>
 
       <div class="story-card">
-        <p>
-          من به قشنگیِ این آغاز ایمان دارم؛
-          به رؤیاهایی که با هم می‌سازیم،
-          به لبخندهایی که کنار هم تجربه می‌کنیم
-          و به تمام روزهای قشنگی که هنوز پیش رومونه
-        </p>
+        <p>من به قشنگیِ این آغاز ایمان دارم؛ به رؤیاهایی که با هم می‌سازیم، به لبخندهایی که کنار هم تجربه می‌کنیم و به تمام روزهای قشنگی که هنوز پیش رومونه</p>
       </div>
-
     </section>
 
-    <!-- گالری -->
-    <section class="gallery-section">
+    <section class="section">
+      <div class="section-kicker">OUR MEMORIES</div>
+      <h2>قاب‌هایی از ما</h2>
+      <p class="section-sub">چند لحظه از قشنگ‌ترین خاطره‌هامون</p>
 
-      <div class="section-heading">
-        <span>قاب‌های ما</span>
-        <h2>لحظه‌هایی برای همیشه</h2>
+      <div class="gallery">
+        <figure>
+          <img src="/Assets/photo-2.jpg" alt="خاطره‌ی دونفره">
+          <figcaption>یکی از هزاران لحظه‌ی دوست‌داشتنی ما ♥</figcaption>
+        </figure>
+
+        <figure>
+          <img src="/Assets/photo-3.jpg" alt="یک خاطره‌ی دیگر">
+          <figcaption>کنار تو، لحظه‌ها قشنگ‌ترن</figcaption>
+        </figure>
       </div>
-
-      <div class="gallery-grid">
-
-        <div class="gallery-item">
-          <img src="/Assets/photo-2.jpg" alt="خاطره‌ی ما">
-          <p>یک قاب دوست‌داشتنی</p>
-        </div>
-
-        <div class="gallery-item">
-          <img src="/Assets/photo-3.jpg" alt="خاطره‌ی دونفره">
-          <p>از لحظه‌های کنار هم</p>
-        </div>
-
-      </div>
-
     </section>
 
-    <!-- گردونه شانس -->
-    <section class="wheel-section">
+    <section class="section">
+      <div class="section-kicker">A LITTLE GAME</div>
+      <h2>گردونه‌ی هدیه‌ی تو</h2>
+      <p class="section-sub">یه انتخاب شانسی برای هدیه‌ی ماهگردمون</p>
 
-      <div class="section-heading">
-        <span>یه سورپرایز کوچولو</span>
-        <h2>گردونه‌ی هدیه</h2>
-        <p>
-          ببین این بار شانس کدوم هدیه رو برات انتخاب می‌کنه
-        </p>
-      </div>
+      <div class="wheel-card">
+        <div class="wheel-pointer"></div>
 
-      <div class="wheel-wrapper">
-        <div class="wheel-pointer">▼</div>
-        <div id="wheel" class="wheel">
-          <div class="wheel-labels">
-            <span>کیف</span>
-            <span>ساعت</span>
-            <span>کفش</span>
-            <span>لباس</span>
-          </div>
+        <div class="wheel" id="wheel">
+          <span class="wheel-label l1">کیف</span>
+          <span class="wheel-label l2">ساعت</span>
+          <span class="wheel-label l3">کفش</span>
+          <span class="wheel-label l4">لباس</span>
+          <div class="wheel-center">♥</div>
         </div>
+
+        <button class="button" id="spin">چرخوندن گردونه</button>
+        <p id="wheel-note">برای شروع، باید ۱۰۰ امتیاز عشق جمع بشه.</p>
+        <p id="wheel-result" aria-live="polite"></p>
       </div>
-
-      <button id="spin" class="btn">
-        چرخوندن گردونه
-      </button>
-
-      <p id="wheel-note">
-        برای چرخوندن گردونه به امتیاز عشق نیاز داری
-      </p>
-
-      <div id="wheel-result"></div>
-
     </section>
 
-    <!-- نامه -->
-    <section class="letter-section">
+    <section class="section">
+      <div class="section-kicker">A LETTER FOR YOU</div>
+      <h2>چند خط برای تو</h2>
+      <p class="section-sub">حرف‌هایی که از ته قلبم برات نوشتم</p>
 
-      <div class="section-heading">
-        <span>از قلب من</span>
-        <h2>یک نامه‌ی کوچک</h2>
+      <div class="envelope">
+        <div class="signature">با تمام عشق، برای سحرم ♥</div>
+        <button class="button" id="open-letter">باز کردن نامه</button>
 
-        <p>
-          برای وقتی که دلت خواست چند خط بخونی.
-        </p>
+        <article class="letter" id="letter" hidden>
+          <p>سحرم،</p>
+
+          <p>نمی‌دونم چطور می‌شه تمام حسی رو که بهت دارم توی چند خط جا داد؛ فقط می‌دونم تو قشنگ‌ترین اتفاق زندگی منی، قشنگ‌ترین انتخاب قلبم و یکی از عزیزترین دلیل‌های لبخندم</p>
+
+          <p>من از کنار تو بودن فقط لحظه‌های قشنگ امروز رو نمی‌خوام؛ دلم تمام فرداهامون رو می‌خواد. خنده‌هامون، شیطنت‌هامون، سفرهامون، خونه‌ای که یه روز با سلیقه‌ی خودمون می‌سازیم و صبح‌هایی که چشم باز می‌کنیم و اولین چیزی که می‌بینیم، چهره‌ی همدیگه‌ست</p>
+
+          <p>دلم می‌خواد یه روز لباس عروس تنت باشه و من با همون ذوقی که امروز دوستت دارم، دستت رو بگیرم و با هم قدم توی زندگی مشترکمون بذاریم؛ بعد از اون روز هم، هر صبح دوباره عاشقت بشم، دوباره انتخابت کنم و دوباره برای خوشحال کردنت تلاش کنم</p>
+
+          <p>می‌خوام عشق ما فقط قصه‌ی روزهای اول نباشه؛ می‌خوام وقتی موهامون سفید شد، هنوز هم همون‌قدر با دیدنت دلم بلرزه و از اینکه تمام این سال‌ها کنار هم بودیم، لبخند بزنم</p>
+
+          <p>من تو رو برای امروز و فردا نمی‌خوام؛ تمام عمرم رو با تو می‌خوام</p>
+
+          <p>تا ابد عاشقتم، سحرم</p>
+
+          <div class="signature">امیر ♥</div>
+        </article>
       </div>
-
-      <button id="open-letter" class="btn">
-        باز کردن نامه
-      </button>
-
-      <div id="letter" class="letter-card">
-
-        <div class="letter-content">
-
-          <p><strong>سحرم،</strong></p>
-
-          <p>
-            نمی‌دونم چطور می‌شه تمام حسی رو که بهت دارم توی چند خط جا داد؛
-            فقط می‌دونم تو قشنگ‌ترین اتفاق زندگی منی،
-            قشنگ‌ترین انتخاب قلبم و یکی از عزیزترین دلیل‌های لبخندم
-          </p>
-
-          <p>
-            من از کنار تو بودن فقط لحظه‌های قشنگ امروز رو نمی‌خوام؛
-            دلم تمام فرداهامون رو می‌خواد.
-            خنده‌هامون، شیطنت‌هامون، سفرهامون،
-            خونه‌ای که یه روز با سلیقه‌ی خودمون می‌سازیم
-            و صبح‌هایی که چشم باز می‌کنیم و اولین چیزی که می‌بینیم،
-            چهره‌ی همدیگه‌ست
-          </p>
-
-          <p>
-            دلم می‌خواد یه روز لباس عروس تنت باشه
-            و من با همون ذوقی که امروز دوستت دارم،
-            دستت رو بگیرم و با هم قدم توی زندگی مشترکمون بذاریم؛
-            بعد از اون روز هم، هر صبح دوباره عاشقت بشم،
-            دوباره انتخابت کنم و دوباره برای خوشحال کردنت تلاش کنم
-          </p>
-
-          <p>
-            می‌خوام عشق ما فقط قصه‌ی روزهای اول نباشه؛
-            می‌خوام وقتی موهامون سفید شد،
-            هنوز هم همون‌قدر با دیدنت دلم بلرزه
-            و از اینکه تمام این سال‌ها کنار هم بودیم،
-            لبخند بزنم
-          </p>
-
-          <p>
-            من تو رو برای امروز و فردا نمی‌خوام؛
-            تمام عمرم رو با تو می‌خوام
-          </p>
-
-          <p class="letter-signature">
-            <strong>تا ابد عاشقتم، سحرم</strong>
-          </p>
-
-          <p class="letter-author">امیر</p>
-
-        </div>
-
-      </div>
-
     </section>
 
   </main>
 
-  <!-- فوتر -->
-  <footer class="site-footer">
-    <p>با عشق، برای سحر ♥</p>
+  <footer>
+    <p>ساخته‌شده با عشق، برای سحرم ♥</p>
   </footer>
 
   <!-- پنجره درخواست بوسه -->
-  <div class="modal" id="kiss-modal">
-
-    <div class="modal-content">
-
-      <h2>یه ذره عشق بیشتر لازمه!</h2>
-
-      <p>
-        ظاهراً هنوز یه بوسه‌ی عاشقانه کم داری.
-        برای دریافت ۱۰۰ امتیاز عشق، کافیه دوست‌پسرت رو ببوسی
-        تا گردونه برات باز بشه!
-      </p>
-
-      <button id="kiss-request" class="btn">
-        بوسیدم! 💋
-      </button>
-
-      <button id="close-kiss" class="modal-close">
-        بعداً
-      </button>
-
+  <div class="modal" id="kiss-modal" hidden>
+    <div class="modal-card">
+      <div class="modal-heart">♥</div>
+      <h2>یه بوسه برای ۱۰۰ امتیاز؟</h2>
+      <p>برای باز شدن گردونه، باید ۱۰۰ امتیاز عشق جمع کنی. یه بوسه از امیر می‌تونه درخواست این امتیاز رو ثبت کنه</p>
+      <button class="button" id="kiss-done">بوسیدم! ❤️</button>
+      <button class="text-button" id="close-modal">فعلاً نه</button>
     </div>
-
   </div>
 
-  <script>
-    const intro = document.getElementById("intro");
-    const introBtn = document.getElementById("intro-btn");
-
-    introBtn.addEventListener("click", () => {
-      intro.classList.add("hidden");
-    });
-
-    document.getElementById("open-letter")
-      .addEventListener("click", () => {
-        document.getElementById("letter").classList.toggle("show");
-      });
-  </script>
+  <!-- خوش‌آمدگویی اولیه -->
+  <div class="modal" id="intro-modal">
+    <div class="modal-card">
+      <div class="modal-heart">♥</div>
+      <div class="section-kicker">JUST FOR YOU</div>
+      <h2>یه سورپرایز کوچیک برای قشنگ‌ترینم ❤️</h2>
+      <p>این چند صفحه رو با عشق برای تو ساختم؛ برای تویی که قشنگ‌ترین اتفاق زندگی منی. امیدوارم لبخند روی لبت بیاره</p>
+      <button class="button" id="intro-start">برای دریافت هدیه، بزن بریم ❤️</button>
+    </div>
+  </div>
 
   <script src="/app.js"></script>
+
+  <script>
+    const intro = document.getElementById('intro-modal');
+    const introStart = document.getElementById('intro-start');
+
+    if (sessionStorage.getItem('sahar-intro-seen')) {
+      intro.hidden = true;
+    }
+
+    introStart.addEventListener('click', () => {
+      intro.hidden = true;
+      sessionStorage.setItem('sahar-intro-seen', 'yes');
+    });
+  </script>
 
 </body>
 </html>
