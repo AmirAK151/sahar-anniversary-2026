@@ -12,7 +12,7 @@ if (!ADMIN_PASSWORD || !SESSION_SECRET) {
   console.error('Set ADMIN_PASSWORD and SESSION_SECRET environment variables.');
   process.exit(1);
 }
-const DATA_DIR = process.env.DATA_DIR || (process.env.RENDER ? '/data' : path.join(__dirname, 'data'));
+const DATA_DIR = process.env.DATA_DIR || path.join('/tmp', 'sahar-data');
 fs.mkdirSync(DATA_DIR, { recursive: true });
 const STATE_FILE = path.join(DATA_DIR, 'state.json');
 const DEFAULT_STATE = { points: 0, pending: false, lastResult: null, spun: false };
