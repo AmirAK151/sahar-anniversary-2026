@@ -1,3 +1,203 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#240d18"><title>پنل مدیریت | ماهگرد سحر</title><link rel="stylesheet" href="/style.css"></head><body class="admin-body"><main class="admin-card"><div class="section-kicker">PRIVATE ADMIN</div><h1>پنل مدیریت امتیاز عشق</h1><p>این صفحه فقط برای مدیریت و تأیید امتیازهاست.</p><section id="login"><label for="password">رمز عبور مدیریت</label><input id="password" type="password" autocomplete="current-password" placeholder="رمز عبور"><button class="button" id="login-btn">ورود به پنل</button></section><section id="panel" hidden><div class="admin-status" id="admin-status">در حال دریافت وضعیت...</div><div class="admin-actions"><button class="button" id="approve">تأیید و افزودن ۱۰۰ امتیاز</button><button class="button reject" id="reject">رد کردن</button></div><p class="admin-message" id="message" aria-live="polite"></p><button class="text-button" id="logout">خروج از پنل</button></section></main><script>
-const $=id=>document.getElementById(id);async function call(url,body={}){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'خطا');return d}async function load(){try{const r=await fetch('/api/admin/state');if(!r.ok)throw Error();const s=await r.json();$('login').hidden=true;$('panel').hidden=false;$('admin-status').textContent=s.pending?'یک امتیاز در انتظار تأیید است. موجودی فعلی: '+s.points:'درخواستی در انتظار نیست. موجودی فعلی: '+s.points;$('approve').disabled=!s.pending;$('reject').disabled=!s.pending;}catch{$('login').hidden=false;$('panel').hidden=true;}}$('login-btn').onclick=async()=>{try{await call('/api/admin/login',{password:$('password').value});$('message').textContent='';await load()}catch(e){$('message').textContent=e.message}};$('approve').onclick=async()=>{try{await call('/api/admin/approve');$('message').textContent='۱۰۰ امتیاز اضافه شد.';await load()}catch(e){$('message').textContent=e.message}};$('reject').onclick=async()=>{try{await call('/api/admin/reject');$('message').textContent='درخواست رد شد.';await load()}catch(e){$('message').textContent=e.message}};$('logout').onclick=async()=>{try{await call('/api/admin/logout')}finally{load()}};load();
-</script></body></html>
+
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#240d18">
+  <title>پنل مدیریت | ماهگرد سحر</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .device-request {
+      border: 1px solid rgba(215,180,122,.35);
+      border-radius: 16px;
+      padding: 18px;
+      margin: 16px 0;
+      text-align: right;
+    }
+    .device-id {
+      direction: ltr;
+      overflow-wrap: anywhere;
+      font-size: 12px;
+      opacity: .7;
+      margin: 10px 0;
+    }
+    .device-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .device-actions button {
+      flex: 1;
+    }
+    .empty {
+      padding: 20px;
+      opacity: .7;
+    }
+  </style>
+</head>
+<body class="admin-body">
+
+<main class="admin-card">
+  <div class="section-kicker">PRIVATE ADMIN</div>
+  <h1>پنل مدیریت امتیاز عشق</h1>
+  <p>درخواست‌ها و کیف پول هر دستگاه به‌صورت مستقل مدیریت می‌شن.</p>
+
+  <section id="login">
+    <label for="password">رمز عبور مدیریت</label>
+    <input id="password" type="password"
+      autocomplete="current-password" placeholder="رمز عبور">
+    <button class="button" id="login-btn">ورود به پنل</button>
+  </section>
+
+  <section id="panel" hidden>
+    <div id="admin-status" class="admin-status">در حال دریافت وضعیت...</div>
+    <div id="devices"></div>
+    <p class="admin-message" id="message" aria-live="polite"></p>
+    <button class="text-button" id="logout">خروج از پنل</button>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+async function call(url, body = {}) {
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(data.error || 'خطا در انجام عملیات');
+  }
+
+  return data;
+}
+
+function fa(number) {
+  return new Intl.NumberFormat('fa-IR').format(number);
+}
+
+async function load() {
+  try {
+    const response = await fetch('/api/admin/state');
+
+    if (!response.ok) throw new Error();
+
+    const data = await response.json();
+
+    $('login').hidden = true;
+    $('panel').hidden = false;
+
+    const devices = data.devices || [];
+    const pending = devices.filter(device => device.pending);
+
+    $('admin-status').textContent =
+      `${fa(devices.length)} دستگاه ثبت شده؛ ${fa(pending.length)} درخواست در انتظار تأیید`;
+
+    $('devices').innerHTML = '';
+
+    if (!devices.length) {
+      $('devices').innerHTML =
+        '<p class="empty">هنوز دستگاهی ثبت نشده.</p>';
+      return;
+    }
+
+    devices.forEach((device, index) => {
+      const card = document.createElement('article');
+      card.className = 'device-request';
+
+      const title = document.createElement('h3');
+      title.textContent = `دستگاه ${fa(index + 1)}`;
+
+      const points = document.createElement('p');
+      points.textContent = `موجودی: ${fa(device.points)} امتیاز`;
+
+      const status = document.createElement('p');
+      status.textContent = device.pending
+        ? 'درخواست بوسه: در انتظار تأیید'
+        : device.spun
+          ? 'گردونه این دستگاه چرخیده'
+          : 'درخواستی در انتظار نیست';
+
+      const id = document.createElement('div');
+      id.className = 'device-id';
+      id.textContent = device.deviceId;
+
+      card.append(title, points, status, id);
+
+      if (device.pending) {
+        const actions = document.createElement('div');
+        actions.className = 'device-actions';
+
+        const approve = document.createElement('button');
+        approve.className = 'button';
+        approve.textContent = 'تأیید و افزودن ۱۰۰ امتیاز';
+        approve.onclick = () => updateDevice(
+          '/api/admin/approve',
+          device.deviceId,
+          '۱۰۰ امتیاز به این دستگاه اضافه شد.'
+        );
+
+        const reject = document.createElement('button');
+        reject.className = 'button reject';
+        reject.textContent = 'رد درخواست';
+        reject.onclick = () => updateDevice(
+          '/api/admin/reject',
+          device.deviceId,
+          'درخواست این دستگاه رد شد.'
+        );
+
+        actions.append(approve, reject);
+        card.append(actions);
+      }
+
+      $('devices').append(card);
+    });
+
+  } catch {
+    $('login').hidden = false;
+    $('panel').hidden = true;
+  }
+}
+
+async function updateDevice(url, deviceId, successMessage) {
+  try {
+    await call(url, { deviceId });
+    $('message').textContent = successMessage;
+    await load();
+  } catch (error) {
+    $('message').textContent = error.message;
+  }
+}
+
+$('login-btn').onclick = async () => {
+  try {
+    await call('/api/admin/login', {
+      password: $('password').value
+    });
+
+    $('message').textContent = '';
+    await load();
+
+  } catch (error) {
+    $('message').textContent = error.message;
+  }
+};
+
+$('logout').onclick = async () => {
+  try {
+    await call('/api/admin/logout');
+  } finally {
+    load();
+  }
+};
+
+load();
+</script>
+
+</body>
+</html>
